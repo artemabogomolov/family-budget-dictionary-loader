@@ -1,0 +1,17 @@
+spring:
+  main:
+    allow-bean-definition-overriding: true
+  application:
+    name: dictionary-loader
+  cloud:
+    vault:
+      uri: http://localhost:8200
+      authentication: TOKEN
+      token: root
+      kv:
+        enabled: true
+        application-name: dictionary-loader
+        backend: secrets
+      namespace: familybudget
+  config:
+    import: vault://
